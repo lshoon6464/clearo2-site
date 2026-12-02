@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clearo2.co.kr/sitemap.xml
+Sitemap: https://www.clearo2.co.kr/sitemap.xml
