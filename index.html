@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>맑은숨메디케어</title>
+  <style>
+    :root {
+      --primary: #1f5c45;
+      --primary-light: #2a7a58;
+      --primary-soft: #e4f2ea;
+      --primary-pale: #f2f8f4;
+      --accent: #3f9a72;
+      --dark: #17251f;
+      --text: #2d3732;
+      --muted: #5a6e64;
+      --border: #dbe9e1;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top bar */
+    .top-bar {
+      background: var(--primary);
+      color: #e4f2ea;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-text strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+    nav {
+      display: none;
+      gap: 20px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    nav a:hover {
+      color: var(--primary);
+    }
+    @media (min-width: 768px) {
+      nav { display: flex; }
+    }
+    .call-btn-header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background-image: linear-gradient(rgba(14, 40, 30, 0.72), rgba(14, 40, 30, 0.72)), url('images/hero.jpg');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 72px 16px 80px;
+      text-align: center;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .badge {
+      background: rgba(228, 242, 234, 0.2);
+      color: #b8f0d2;
+      border: 1px solid rgba(184, 240, 210, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .hero h1 em {
+      color: #8bedb9;
+      font-style: normal;
+    }
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 42px; }
+    }
+    .hero p {
+      font-size: 17px;
+      color: #e4f2ea;
+      max-width: 580px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--primary);
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Feature Grid */
+    .features {
+      padding: 40px 16px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .features-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--primary-pale);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-card .icon {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+    .feature-card strong {
+      font-size: 18px;
+      color: var(--primary);
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Section Common */
+    section {
+      padding: 64px 16px;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .section-tag {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--primary-light);
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+    }
+    @media (min-width: 640px) {
+      .section-title { font-size: 34px; }
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* Pricing Section */
+    .price-grid {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card-header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-card-header.alt {
+      background: var(--primary-light);
+    }
+    .price-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .price-amount .label {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .price-amount .val {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .price-amount .unit {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .price-details {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 16px;
+      font-size: 14px;
+    }
+    .price-details dt {
+      color: var(--muted);
+    }
+    .price-details dd {
+      text-align: right;
+      font-weight: 600;
+    }
+    .price-details dd.highlight {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .price-notice {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--primary-pale);
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      align-items: center;
+    }
+    .price-notice strong {
+      color: var(--primary);
+    }
+
+    /* Process Section */
+    .bg-light {
+      background: var(--primary-pale);
+    }
+    .process-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .process-step {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .process-step strong {
+      font-size: 18px;
+      color: var(--dark);
+    }
+    .process-step p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Products Section */
+    .product-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--primary);
+      background: var(--white);
+      color: var(--primary);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .product-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .product-img-wrap {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8faf9;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 4px;
+    }
+    .product-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .product-badge {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .product-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .product-card .desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .product-card .spec {
+      font-size: 13px;
+      color: var(--dark);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-weight: 500;
+    }
+
+    /* Facilities Section */
+    .facilities {
+      position: relative;
+      background-image: linear-gradient(rgba(14, 40, 30, 0.85), rgba(14, 40, 30, 0.85)), url('images/care.jpg');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 72px 16px;
+    }
+    .facilities-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 36px;
+      align-items: center;
+    }
+    .facilities-info h2 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .facilities-info p {
+      font-size: 16px;
+      color: #e4f2ea;
+      margin-bottom: 24px;
+    }
+    .facilities-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      list-style: none;
+    }
+    .facilities-list li {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .facilities-list li strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .facilities-list li span {
+      font-size: 13px;
+      color: #e4f2ea;
+    }
+
+    /* SpO2 Guide */
+    .spo2-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .spo2-card {
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spo2-card.normal {
+      background: #e4f2ea;
+      color: #1f5c45;
+    }
+    .spo2-card.warning {
+      background: #fdf1dc;
+      color: #8a5a00;
+    }
+    .spo2-card.danger {
+      background: #fbe4e1;
+      color: #a12a1c;
+    }
+    .spo2-card .val {
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .spo2-card .status {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      transition: background 0.2s;
+    }
+    details[open] {
+      background: var(--primary-pale);
+      border-color: var(--primary-light);
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      color: var(--dark);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .plus {
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    details[open] summary .plus {
+      transform: rotate(45deg);
+    }
+    details p {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Bottom Banner */
+    .cta-banner {
+      position: relative;
+      background-image: linear-gradient(rgba(14, 40, 30, 0.75), rgba(14, 40, 30, 0.75)), url('images/window.jpg');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 64px 16px;
+      text-align: center;
+    }
+    .cta-banner-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: #17251f;
+      color: #9cb3a7;
+      padding: 48px 16px 80px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .footer-brand strong {
+      font-size: 18px;
+      color: var(--white);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .footer-info {
+      line-height: 1.8;
+      margin: 10px 0;
+    }
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .footer-links a {
+      color: #cfe8db;
+      text-decoration: underline;
+    }
+    .footer-call .tel {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--white);
+      display: block;
+    }
+
+    /* Floating CTA */
+    .floating-cta {
+      position: fixed;
+      right: 18px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+      cursor: pointer;
+      border: none;
+    }
+    .fab-kakao {
+      background: #fee500;
+      color: #191919;
+    }
+    .fab-call {
+      background: var(--primary);
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 안내 띠 -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>🌿 서울 · 경기 · 인천 당일 설치 · 정기 방문 관리</span>
+      <span>상담 <strong>010-5559-2402</strong> · 팩스 031-313-2402</span>
+    </div>
+  </div>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="header-inner">
+      <a href="#top" class="logo">
+        <div class="logo-text">
+          <strong>맑은숨메디케어</strong>
+          <span>CLEAR O₂ MEDICARE</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#price">이용요금</a>
+        <a href="#process">임대절차</a>
+        <a href="#products">제품안내</a>
+        <a href="#facility">요양시설</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a href="tel:15516431" class="call-btn-header">
+        <span>📞 1551-6431</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 메인 히어로 -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <span class="badge">의료용 · 휴대용 산소발생기 임대 전문</span>
+      <h1>산소치료 처방이 있으면<br><em>월 12,000원</em>으로 시작합니다</h1>
+      <p>건강보험 서류는 저희가 챙겨 드리고, 상담 당일 방문해 설치합니다. 설치 후에도 정기적으로 방문해 기기를 꼼꼼히 점검해 드려요.</p>
+      <div class="hero-actions">
+        <a href="tel:15516431" class="btn-primary">📞 전화 상담 1551-6431</a>
+        <a href="prompt:맑은숨메디케어 산소발생기 임대 상담을 신청하고 싶어요." class="btn-secondary">💬 온라인 상담 신청</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4대 서비스 특장점 -->
+  <div class="features">
+    <div class="features-inner">
+      <div class="feature-card">
+        <span class="icon">🚚</span>
+        <strong>당일 설치</strong>
+        <p>서울·경기·인천 지역은 상담 당일 신속히 방문해 설치하고 사용법을 친절히 안내합니다.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">📑</span>
+        <strong>건강보험 서류 대행</strong>
+        <p>등록신청서, 위임장 등 번거로운 공단 요양비 청구 서류를 함께 준비하고 대신 접수합니다.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">⚡</span>
+        <strong>전기요금 할인 신청</strong>
+        <p>한전 생명유지장치 전기요금 할인(최대 30%) 혜택을 받으실 수 있도록 서류를 도와드립니다.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🛡️</span>
+        <strong>정기 방문 소독·관리</strong>
+        <p>정기적으로 가정을 방문하여 기기 소독과 산소 농도·유량을 철저히 점검합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이용 요금 -->
+  <section id="price">
+    <div class="section-header">
+      <span class="section-tag">PRICING</span>
+      <h2 class="section-title">한 달 이용요금 안내</h2>
+      <p class="section-desc">건강보험 산소치료 요양비 혜택으로 부담 없이 이용하세요.</p>
+    </div>
+
+    <div class="price-grid">
+      <!-- 가정용 -->
+      <div class="price-card">
+        <div class="price-card-header">
+          <strong>가정용 산소발생기</strong>
+          <span>기준금액 월 120,000원</span>
+        </div>
+        <div class="price-card-body">
+          <div class="price-amount">
+            <span class="label">본인부담</span>
+            <span class="val">12,000원</span>
+            <span class="unit">/ 월 (90% 공단지원)</span>
+          </div>
+          <dl class="price-details">
+            <dt>15일 미만 사용 시</dt>
+            <dd>본인부담 6,000원</dd>
+            <dt>차상위·의료급여</dt>
+            <dd class="highlight">본인부담 0원 (전액 무료)</dd>
+            <dt>처방전 없이 일반 임대</dt>
+            <dd>월 120,000원</dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- 휴대용 -->
+      <div class="price-card">
+        <div class="price-card-header alt">
+          <strong>휴대용 산소발생기</strong>
+          <span>기준금액 월 200,000원</span>
+        </div>
+        <div class="price-card-body">
+          <div class="price-amount">
+            <span class="label">본인부담</span>
+            <span class="val">20,000원</span>
+            <span class="unit">/ 월 (90% 공단지원)</span>
+          </div>
+          <dl class="price-details">
+            <dt>15일 미만 사용 시</dt>
+            <dd>본인부담 10,000원</dd>
+            <dt>차상위·의료급여</dt>
+            <dd class="highlight">본인부담 0원 (전액 무료)</dd>
+            <dt>처방전 없이 일반 임대</dt>
+            <dd>월 200,000원</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-notice">
+      <strong>🎁 설치 시 무상 제공 소모품:</strong>
+      <span>캐뉼라(콧줄)</span> · 
+      <span>가습통 연결호스</span> · 
+      <span>정제수</span> · 
+      <span>정기 점검 및 소독 케어</span>
+    </div>
+  </section>
+
+  <!-- 4단계 임대 절차 -->
+  <section id="process" class="bg-light">
+    <div class="section-header">
+      <span class="section-tag">PROCESS</span>
+      <h2 class="section-title">처방부터 설치까지 4단계</h2>
+      <p class="section-desc">병원에서 처방전만 받아 오시면 나머지는 맑은숨메디케어가 안내합니다.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <strong>전문의 진료·처방</strong>
+        <p>호흡기내과·흉부외과 등 전문의 진료 후 산소치료 처방전과 등록신청서를 발급받습니다.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <strong>전화 상담 및 접수</strong>
+        <p>처방 유량과 환자분의 생활 환경을 듣고 가장 알맞은 기기를 추천해 드립니다.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <strong>당일 설치 및 계약</strong>
+        <p>전문 기사가 방문해 기기를 설치하고 표준계약서와 위임장을 작성합니다. (신분증 준비)</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <strong>요양비 청구·정기 관리</strong>
+        <p>공단 요양비 청구는 저희가 대신 진행하며, 정기 방문을 통해 필터 교체 및 소독을 점검합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 임대 기기 라인업 -->
+  <section id="products">
+    <div class="section-header">
+      <span class="section-tag">PRODUCTS</span>
+      <h2 class="section-title">임대 가능한 기기</h2>
+      <p class="section-desc">처방 유량과 쓰시는 장소에 맞춰 검증된 정품 기기만 공급합니다.</p>
+    </div>
+
+    <div class="product-tabs">
+      <button class="tab-btn active" id="tab-home" onclick="switchTab('home')">가정·시설용 산소발생기</button>
+      <button class="tab-btn" id="tab-portable" onclick="switchTab('portable')">휴대용 산소발생기</button>
+    </div>
+
+    <!-- 가정용 기기 리스트 -->
+    <div class="product-grid" id="grid-home">
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-s1.jpg" alt="블루버드 S1"></div>
+        <span class="product-badge">연속모드 · 5L</span>
+        <h3>블루버드 S1</h3>
+        <p class="desc">터치스크린과 저소음 설계로 어르신도 누구나 쉽게 조작할 수 있는 베스트셀러 모델입니다.</p>
+        <div class="spec">유량 0.5~5L/분 · 농도 93±3% · 45dB 이하</div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-e5pro.jpg" alt="에어로플러스5 Pro"></div>
+        <span class="product-badge">독일 크레버 · 5L</span>
+        <h3>에어로플러스5 Pro</h3>
+        <p class="desc">독일 기술의 이중 소음방지 구조로 밤에도 조용하고 내구성이 매우 뛰어납니다.</p>
+        <div class="spec">유량 0.5~5L/분 · 농도 93±3% · 14.3kg</div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-502r.jpg" alt="옥서스 502R"></div>
+        <span class="product-badge">국산 옥서스 · 5L</span>
+        <h3>옥서스 502R</h3>
+        <p class="desc">38dB 수준의 초저소음 설계로 침실에 두고 주무실 때 특히 안락합니다.</p>
+        <div class="spec">유량 5L/분 · 농도 93±3% · 238W 저전력</div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-bb3.jpg" alt="블루버드3"></div>
+        <span class="product-badge">연속모드 · 3L</span>
+        <h3>블루버드3</h3>
+        <p class="desc">적은 유량을 처방받으신 분께 알맞은 콤팩트하고 경제적인 모델입니다.</p>
+        <div class="spec">농도 93±3% · 45dB 이하 · 220VA</div>
+      </div>
+    </div>
+
+    <!-- 휴대용 기기 리스트 -->
+    <div class="product-grid" id="grid-portable" style="display: none;">
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-p-bb.jpg" alt="블루버드 PRO"></div>
+        <span class="product-badge">펄스 1~5단계</span>
+        <h3>블루버드 PRO</h3>
+        <p class="desc">USB C타입으로 충전 가능한 초경량 소형 휴대용 산소발생기입니다.</p>
+        <div class="spec">농도 93±3% · 완충 시 최대 5시간 사용</div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-p-eclipse.jpg" alt="이클립스5"></div>
+        <span class="product-badge">연속 + 펄스 겸용</span>
+        <h3>이클립스5</h3>
+        <p class="desc">연속 공급과 펄스 방식을 모두 지원하며, 전용 카트로 이동이 편리합니다.</p>
+        <div class="spec">연속 0.5~3L/분 · 펄스 1~9단계</div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-p-kingon.jpg" alt="킹온 P2"></div>
+        <span class="product-badge">초경량 1.98kg</span>
+        <h3>킹온 P2</h3>
+        <p class="desc">가방처럼 가볍게 메고 외출, 산책, 병원 통원에 최적화된 모델입니다.</p>
+        <div class="spec">펄스 1~5단계 · 농도 93±3% · 1.98kg</div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="images/prod-p-soom.jpg" alt="숨 SOOM"></div>
+        <span class="product-badge">국산 옥서스 · 7단계</span>
+        <h3>숨 SOOM</h3>
+        <p class="desc">국내 제조로 신뢰성이 높고 미세 유량 조절이 가능한 휴대용 기기입니다.</p>
+        <div class="spec">순도 90~96% · 1.98kg 경량</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 시설 제휴 안내 -->
+  <section id="facility" class="facilities">
+    <div class="facilities-inner">
+      <div class="facilities-info">
+        <span class="badge" style="margin-bottom: 8px; display: inline-block;">FOR FACILITIES</span>
+        <h2>요양원 · 주간보호센터도<br>한 곳에서 꼼꼼히 관리합니다</h2>
+        <p>여러 대가 필요한 요양시설 및 의료기기 협력 업체 제휴 상담도 전문적으로 지원합니다.</p>
+        <a href="tel:15516431" class="btn-primary">시설·업체 제휴 문의 1551-6431</a>
+      </div>
+      <ul class="facilities-list">
+        <li>
+          <strong>여러 대 일괄 설치</strong>
+          <span>입소자 수와 시설 규모에 맞춰 일괄 설치합니다.</span>
+        </li>
+        <li>
+          <strong>입소자별 서류 전담 관리</strong>
+          <span>어르신별 처방전 갱신과 요양비 청구를 꼼꼼히 챙깁니다.</span>
+        </li>
+        <li>
+          <strong>정기 순회 점검</strong>
+          <span>약속된 일정에 방문하여 모든 기기의 상태를 전수 점검합니다.</span>
+        </li>
+        <li>
+          <strong>24시간 내 긴급 교체</strong>
+          <span>이상 발생 시 즉각 점검하고 대체 기기로 맞교환합니다.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 산소포화도 가이드 -->
+  <section>
+    <div class="section-header">
+      <span class="section-tag">SpO₂ GUIDE</span>
+      <h2 class="section-title">산소포화도 수치 가이드</h2>
+      <p class="section-desc">일반적인 참고 기준이며, 환자의 기저질환에 따라 담당의 지침을 우선하세요.</p>
+    </div>
+
+    <div class="spo2-grid">
+      <div class="spo2-card normal">
+        <span class="val">95 ~ 100%</span>
+        <span class="status">정상 범위</span>
+        <p style="font-size: 13px; margin-top: 4px;">충분한 산소가 공급되는 안정적인 상태입니다.</p>
+      </div>
+      <div class="spo2-card warning">
+        <span class="val">91 ~ 94%</span>
+        <span class="status">주의 · 호흡 관찰</span>
+        <p style="font-size: 13px; margin-top: 4px;">저산소 상태 가능성이 있으니 기기 유량을 확인하세요.</p>
+      </div>
+      <div class="spo2-card danger">
+        <span class="val">90% 이하</span>
+        <span class="status">위험 · 즉시 의료진 상담</span>
+        <p style="font-size: 13px; margin-top: 4px;">심각한 저산소혈증입니다. 즉각 병원 진료가 필요합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-light">
+    <div class="section-header">
+      <span class="section-tag">FAQ</span>
+      <h2 class="section-title">자주 묻는 질문</h2>
+      <p class="section-desc">궁금하신 내용을 확인해 보세요.</p>
+    </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary>처방전이 없어도 빌릴 수 있나요? <span class="plus">+</span></summary>
+        <p>네, 일반 임대로 이용하실 수 있습니다. 다만 이 경우 건강보험 요양비 지원이 적용되지 않아 기준금액 전액(가정용 월 120,000원)을 부담하시게 됩니다.</p>
+      </details>
+      <details>
+        <summary>처방전은 어느 병원에서 받나요? <span class="plus">+</span></summary>
+        <p>호흡기내과·흉부외과·결핵과 등 전문의 진료 후 '산소치료 처방전'과 '급여대상자 등록신청서'를 발급받으시면 됩니다. 진료과 선택이 어려우시면 저희에게 전화 주시면 안내해 드립니다.</p>
+      </details>
+      <details>
+        <summary>신청하면 언제 설치되나요? <span class="plus">+</span></summary>
+        <p>서울·경기·인천 지역은 상담 당일 즉시 방문 설치를 원칙으로 합니다. 병원 퇴원 일정에 맞춘 예약 설치도 가능합니다.</p>
+      </details>
+      <details>
+        <summary>전기요금이 많이 나오지 않을까요? <span class="plus">+</span></summary>
+        <p>가정용 산소발생기는 한국전력 생명유지장치 전기요금 할인 대상(월 최대 30% 감면)입니다. 신청에 필요한 서류를 설치할 때 함께 준비해 드립니다.</p>
+      </details>
+      <details>
+        <summary>소모품이나 점검 비용이 따로 드나요? <span class="plus">+</span></summary>
+        <p>콧줄(캐뉼라), 연결호스, 정제수 등 필수 소모품과 정기 방문 점검비는 모두 월 임대료에 포함되어 있어 추가 비용이 전혀 없습니다.</p>
+      </details>
+      <details>
+        <summary>휴대용은 외출이나 여행 때도 쓸 수 있나요? <span class="plus">+</span></summary>
+        <p>충전식 배터리가 내장되어 있어 외출·차량 이동·산책 시에도 사용 가능합니다. 처방 유량과 외출 시간에 맞는 기종을 추천해 드립니다.</p>
+      </details>
+      <details>
+        <summary>기기가 고장 나면 어떻게 하나요? <span class="plus">+</span></summary>
+        <p>고객센터(1551-6431)로 연락 주시면 신속히 방문하여 점검하거나 새 기기로 즉시 맞교환해 드립니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 하단 CTA 배너 -->
+  <section class="cta-banner">
+    <div class="cta-banner-inner">
+      <h2 style="font-size: 28px; font-weight: 800;">맑은 숨, 오늘부터 집에서 편안하게</h2>
+      <p style="font-size: 16px; color: #e4f2ea;">처방전 유무와 상관없이 먼저 연락 주세요. 필요한 절차와 서류부터 하나하나 친절히 도와드립니다.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+        <a href="tel:15516431" class="btn-primary" style="font-size: 19px;">📞 1551-6431</a>
+        <a href="tel:01055592402" class="btn-secondary">📱 휴대폰 010-5559-2402</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>맑은숨메디케어 <span style="font-size: 12px; color: #8cc3ad; letter-spacing: 0.1em;">CLEAR O₂</span></strong>
+        <p class="footer-info">
+          상호: 맑은숨메디케어 · 대표: 임시훈 · 사업자등록번호: 323-06-03974<br>
+          의료기기 판매업·임대업 신고번호: [신고번호 입력]<br>
+          대표번호: 1551-6431 · 휴대폰: 010-5559-2402 · 팩스: 031-313-2402
+        </p>
+        <div class="footer-links">
+          <a href="https://blog.naver.com/clear_o2" target="_blank" rel="noopener">네이버 블로그</a>
+          <a href="prompt:개인정보처리방침 내용을 확인하고 싶어요.">개인정보처리방침</a>
+        </div>
+        <p style="margin-top: 14px; font-size: 12px; color: #6b8276;">Copyright © 2026 맑은숨메디케어 All Rights Reserved.</p>
+      </div>
+
+      <div class="footer-call">
+        <span style="font-size: 13px;">고객상담센터 · 365일</span>
+        <a href="tel:15516431" class="tel">1551-6431</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 플로팅 상담 버튼 -->
+  <div class="floating-cta">
+    <a href="prompt:카카오톡 상담 채널 링크를 연결하고 싶어요." class="fab fab-kakao" title="카카오톡 상담">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+    </a>
+    <a href="tel:15516431" class="fab fab-call" title="전화 상담 1551-6431">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    function switchTab(type) {
+      const homeBtn = document.getElementById('tab-home');
+      const portBtn = document.getElementById('tab-portable');
+      const homeGrid = document.getElementById('grid-home');
+      const portGrid = document.getElementById('grid-portable');
+
+      if (type === 'home') {
+        homeBtn.classList.add('active');
+        portBtn.classList.remove('active');
+        homeGrid.style.display = 'grid';
+        portGrid.style.display = 'none';
+      } else {
+        homeBtn.classList.remove('active');
+        portBtn.classList.add('active');
+        homeGrid.style.display = 'none';
+        portGrid.style.display = 'grid';
+      }
+    }
+  </script>
+</body>
+</html>
