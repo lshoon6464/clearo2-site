@@ -113,10 +113,10 @@ nav {
 nav a:hover {
   color: var(--primary);
 }
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   nav { display: flex; }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 900px) and (max-width: 1100px) {
   nav { gap: 12px; font-size: 14px; }
 }
 .call-btn-header {
