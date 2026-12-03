@@ -459,6 +459,7 @@ tbody th {
   padding: 12px 26px;
   border-radius: 12px;
   margin-top: 6px;
+  white-space: nowrap;
 }
 .cta-box small {
   font-size: 12px;
@@ -660,6 +661,7 @@ footer {
   font-weight: 800;
   color: var(--white);
   display: block;
+  white-space: nowrap;
 }
 
 /* 플로팅 전화 버튼 */
