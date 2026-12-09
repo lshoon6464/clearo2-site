@@ -233,6 +233,11 @@ article h2 .num {
   color: var(--accent);
   margin-right: 6px;
 }
+/* 목차·앵커 링크로 이동할 때 제목이 고정 헤더에 가리지 않도록 */
+article h2[id],
+article h3[id] {
+  scroll-margin-top: 100px;
+}
 article h3 {
   font-size: 18px;
   font-weight: 800;
